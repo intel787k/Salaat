@@ -371,6 +371,29 @@
       color: var(--text-sec);
       font-variant-numeric: tabular-nums;
     }
+    .phone-viewport {
+      position: relative;
+      width: 316px;
+      height: 620px;
+      border-radius: 28px;
+      overflow: hidden;
+      background: #000000;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .phone-iframe {
+      width: 390px;
+      height: 765px;
+      border: 0;
+      transform: scale(0.81025);
+      transform-origin: top left;
+      background: #000000;
+      display: block;
+    }
+    .phone-toggle-wrap {
+      display: flex;
+      justify-content: center;
+      margin-top: 12px;
+    }
     .ph-caption {
       text-align: center;
       font-size: 0.78rem;
@@ -639,66 +662,20 @@
         </div>
 
         <div class="showcase-grid" id="preview">
-          <!-- App Landing Screen Screenshot Preview -->
+          <!-- Real Live Salaat App Landing Screen inside Phone Frame -->
           <div>
             <div class="phone-frame">
-              <div class="phone-screen">
-                <div class="ph-status">
-                  <span>02:58</span>
-                  <span class="ph-notch"></span>
-                  <span>5G &middot; 92%</span>
-                </div>
-                <div class="ph-header">
-                  <div class="ph-brand">
-                    <img src="data:image/jpeg;base64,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" alt="Salaat" />
-                    <div>
-                      <div class="ph-brand-name">Salaat</div>
-                      <div class="ph-brand-sub">Mumbai Central &middot; Hanafi</div>
-                    </div>
-                  </div>
-                  <div class="ph-clock">02:58 PM</div>
-                </div>
-                <div class="ph-hero-card">
-                  <div class="ph-next-lbl">Next Salah</div>
-                  <div class="ph-next-row">
-                    <span class="ph-next-en">ASR</span>
-                    <span class="ph-next-ar">العصر</span>
-                  </div>
-                  <div class="ph-cd">01:24:18</div>
-                  <div class="ph-mini-track"><div class="ph-mini-fill"></div></div>
-                  <div class="ph-sun-pill">
-                    <span>Sehr 05:51</span>
-                    <span>&middot;</span>
-                    <span>Rise 07:10</span>
-                    <span>&middot;</span>
-                    <span>Set 06:12</span>
-                  </div>
-                </div>
-                <div class="ph-list">
-                  <div class="ph-item">
-                    <span class="ph-item-left">Fajr <span class="ph-item-ar">الفجر</span></span>
-                    <span class="ph-item-time">05:51 AM</span>
-                  </div>
-                  <div class="ph-item">
-                    <span class="ph-item-left">Dhuhr <span class="ph-item-ar">الظهر</span></span>
-                    <span class="ph-item-time">12:38 PM</span>
-                  </div>
-                  <div class="ph-item active">
-                    <span class="ph-item-left">Asr <span class="ph-item-ar">العصر</span></span>
-                    <span class="ph-item-time">04:22 PM</span>
-                  </div>
-                  <div class="ph-item">
-                    <span class="ph-item-left">Maghrib <span class="ph-item-ar">المغرب</span></span>
-                    <span class="ph-item-time">06:12 PM</span>
-                  </div>
-                  <div class="ph-item">
-                    <span class="ph-item-left">Isha <span class="ph-item-ar">العشاء</span></span>
-                    <span class="ph-item-time">07:28 PM</span>
-                  </div>
-                </div>
+              <div class="phone-viewport">
+                <iframe id="appLiveFrame" class="phone-iframe" src="./app.html?preview=dark" title="Salaat App Landing Screen" loading="lazy"></iframe>
               </div>
             </div>
-            <div class="ph-caption">App Landing Screen (AMOLED Black + Copper Rose Gold)</div>
+            <div class="phone-toggle-wrap">
+              <div class="widget-toggle">
+                <button type="button" class="active" id="btnPhoneDark">Dark (Black)</button>
+                <button type="button" id="btnPhoneLight">Light (Cream)</button>
+              </div>
+            </div>
+            <div class="ph-caption">Live Salaat Landing Screen</div>
           </div>
 
           <!-- Slim 4x1 Home-Screen Widget Preview -->
@@ -818,6 +795,21 @@
       bMak.classList.add('active');
       bNorm.classList.remove('active');
     });
+    const appFrame = document.getElementById('appLiveFrame');
+    const bPhDark = document.getElementById('btnPhoneDark');
+    const bPhLight = document.getElementById('btnPhoneLight');
+    if (appFrame && bPhDark && bPhLight) {
+      bPhDark.addEventListener('click', () => {
+        appFrame.src = './app.html?preview=dark';
+        bPhDark.classList.add('active');
+        bPhLight.classList.remove('active');
+      });
+      bPhLight.addEventListener('click', () => {
+        appFrame.src = './app.html?preview=light';
+        bPhLight.classList.add('active');
+        bPhDark.classList.remove('active');
+      });
+    }
   </script>
 </body>
 </html>

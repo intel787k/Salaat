@@ -5399,6 +5399,16 @@ html.dark .dark\:text-rose-400{color:rgb(251,113,133)}
         savedPalette = localStorage.getItem('salaat_palette');
         savedCustomHex = localStorage.getItem('salaat_custom_hex') || '#164e59';
       } catch (_) {}
+      try {
+        const previewParam = new URLSearchParams(window.location.search).get('preview');
+        if (previewParam === 'dark') {
+          savedTheme = 'dark';
+          savedPalette = 'black';
+        } else if (previewParam === 'light') {
+          savedTheme = 'light';
+          savedPalette = 'cream';
+        }
+      } catch (_) {}
       state.customHex = savedCustomHex;
       const savedHsl = hexToHsl(savedCustomHex);
       const customHueSliderEl = document.getElementById('customPaletteHueSlider');
